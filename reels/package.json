@@ -1,0 +1,6 @@
+{
+  "name": "ai-kanpe-reels",
+  "private": true,
+  "scripts": { "render": "node render.js" },
+  "dependencies": { "@fontsource/noto-sans-jp": "^5.0.0" }
+}

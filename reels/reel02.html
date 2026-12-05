@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>AIカンペ No.02 議事録</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="progress"><i></i></div>
+<div class="brand"><span class="logo">AI<b>カンペ</b></span><span class="series">事務のコピペ帳</span><span class="no">No.02</span></div>
+
+<!-- 0–3.6 hook (cover) -->
+<section class="scene" data-in="-1" data-out="3.6">
+  <span class="kicker">会議のあとの議事録</span>
+  <h1 class="hook md">AIに<br>「議事録まとめて」<br>だけは<span class="hl static">損</span>です</h1>
+  <p class="sub" data-in="1.2">決まったことが、どこにも残らない</p>
+</section>
+
+<!-- 3.6–9.4 NG -->
+<section class="scene" data-in="3.6" data-out="9.4">
+  <div class="prompt" data-in="3.6" style="box-shadow:12px 12px 0 var(--ng)">
+    <span class="tag" style="background:var(--ng);color:#fff">NGな頼み方</span>
+    <p data-type="4.0,0.8">議事録をまとめて</p>
+  </div>
+  <div class="card dim" data-in="5.0" style="margin-top:20px">
+    <span class="tag ng">AIの答え</span>
+    <p>本日の会議では新商品キャンペーンについて議論が行われ、SNS施策やチラシ案など様々な意見が出ました。予算についても検討が進められ、引き続き議論していくこととなりました。</p>
+    <span class="stamp" data-in="6.6" data-anim="pop" data-rot="-6" style="right:-10px;bottom:-80px">で、誰が何するの？</span>
+  </div>
+</section>
+
+<!-- 9.4–19.4 OK -->
+<section class="scene" data-in="9.4" data-out="19.4">
+  <div class="prompt" data-in="9.4">
+    <span class="tag" style="background:var(--ok);color:#fff">OKな頼み方</span><span class="copy">コピペOK</span>
+    <p data-type="9.8,3.4">会議メモを①決定事項 ②担当者 ③期限 ④未決事項 の表にして。メモにないことは書かないで。</p>
+  </div>
+  <div class="card" data-in="13.4" style="margin-top:14px;padding:26px 34px">
+    <span class="tag ok">AIの答え</span>
+    <table class="t">
+      <tr data-in="13.8" data-anim="left"><td>①決定事項</td><td>SNS中心で実施</td></tr>
+      <tr data-in="14.6" data-anim="left"><td>②担当者</td><td>投稿：佐藤／予算：田中</td></tr>
+      <tr data-in="15.4" data-anim="left"><td>③期限</td><td>投稿12/12／予算12/15</td></tr>
+      <tr data-in="16.2" data-anim="left"><td>④未決事項</td><td>チラシの有無（次回）</td></tr>
+    </table>
+  </div>
+  <p class="sub" data-in="17.2">「メモにないことは書かないで」<br>＝<span class="hl" data-hl="17.6">AIの作り話を防ぐ一言</span></p>
+</section>
+
+<!-- 19.4–23 CTA -->
+<section class="scene" data-in="19.4">
+  <div class="cta">
+    <p class="big">指示文の全文は<br><span class="hl" data-hl="19.9">キャプション</span>に</p>
+    <span class="btn" data-in="20.3" data-anim="pop">保存して、次の会議で使う</span>
+    <p class="note" data-in="21.0">フォローすると<br>毎日1つ、仕事がラクになります</p>
+  </div>
+</section>
+
+<script>window.DURATION = 23;</script>
+<script src="engine.js"></script>
+</body></html>

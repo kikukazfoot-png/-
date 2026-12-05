@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>AIカンペ No.01 謝罪メール</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="progress"><i></i></div>
+<div class="brand"><span class="logo">AI<b>カンペ</b></span><span class="series">事務のコピペ帳</span><span class="no">No.01</span></div>
+
+<!-- 0–4.6 hook + before (first frame doubles as the cover) -->
+<section class="scene" data-in="-1" data-out="4.6">
+  <span class="kicker">取引先への謝罪メール</span>
+  <h1 class="hook md">その謝罪メール、<br><span class="hl static">言い訳</span>に見えてます</h1>
+  <div class="card dim" style="margin-top:20px">
+    <span class="tag ng">Before</span>
+    <p>お世話になっております。<br>システムの不具合と繁忙期が重なったこともあり、納品が遅れてしまいました。<br>申し訳ございません。</p>
+    <span class="mark" data-in="1.4" data-anim="pop" style="right:-10px;top:-40px" data-rot="4">理由が先</span>
+    <span class="mark" data-in="2.3" data-anim="pop" style="right:30px;bottom:-30px" data-rot="-3">謝罪が最後</span>
+  </div>
+</section>
+
+<!-- 4.6–10.2 prompt -->
+<section class="scene" data-in="4.6" data-out="10.2">
+  <h2 class="title" data-in="4.6">AIに<span class="hl" data-hl="5.0">この一文</span>を<br>貼るだけ</h2>
+  <div class="prompt" data-in="5.0" style="margin-top:30px">
+    <span class="tag">AIへの指示文</span><span class="copy">コピペOK</span>
+    <p data-type="5.6,3.6">このメールを「謝罪→原因→対策」の順に書き直して。言い訳に聞こえる表現は削除、150字以内で。</p>
+  </div>
+</section>
+
+<!-- 10.2–18.4 after -->
+<section class="scene" data-in="10.2" data-out="18.4">
+  <h2 class="title" data-in="10.2">すると、こうなる</h2>
+  <div class="card" data-in="10.5" style="margin-top:10px;display:flex;flex-direction:column;gap:26px">
+    <span class="tag ok">After</span>
+    <div class="row" data-in="11.0" data-anim="left"><span class="pill">謝罪</span><p>納品が遅れ、ご迷惑をおかけし申し訳ございません。</p></div>
+    <div class="row" data-in="12.6" data-anim="left"><span class="pill">原因</span><p>システム不具合への弊社の対応が遅れたためです。</p></div>
+    <div class="row" data-in="14.2" data-anim="left"><span class="pill">対策</span><p>今後は納期の3日前に進捗をご報告します。</p></div>
+  </div>
+  <p class="sub" data-in="15.8">「繁忙期」は相手には関係ない<br>→ <span class="hl" data-hl="16.3">AIが言い訳だけ消してくれる</span></p>
+</section>
+
+<!-- 18.4–22 CTA -->
+<section class="scene" data-in="18.4">
+  <div class="cta">
+    <p class="big">指示文の全文は<br><span class="hl" data-hl="18.9">キャプション</span>に</p>
+    <span class="btn" data-in="19.3" data-anim="pop">保存して、次の謝罪に備える</span>
+    <p class="note" data-in="20.0">フォローすると<br>毎日1つ、仕事がラクになります</p>
+  </div>
+</section>
+
+<script>window.DURATION = 22;</script>
+<script src="engine.js"></script>
+</body></html>
