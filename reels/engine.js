@@ -54,5 +54,11 @@
   window.fixHeights = function () {
     typed.forEach((el) => { el.style.minHeight = ''; el.innerHTML = escape(el.dataset.full); el.style.minHeight = el.offsetHeight + 'px'; });
   };
+  // subtitle for the narration line currently spoken (set by the renderer in voice mode)
+  window.setSub = function (text) {
+    let el = document.querySelector('.subtitle');
+    if (!el) { el = document.createElement('div'); el.className = 'subtitle'; el.innerHTML = '<span></span>'; document.body.appendChild(el); }
+    el.firstChild.textContent = text || '';
+  };
   window.render(0);
 })();

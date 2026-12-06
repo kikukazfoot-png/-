@@ -22,6 +22,20 @@ function toOrig(T, segs) {
   }
   return segs[segs.length - 1].o1;
 }
+// subtitle = the sentence being spoken; a line is split at 。？ and timed by character count
+function subtitleAt(T, segs) {
+  for (const s of segs) {
+    const v0 = s.n0 + 0.12, v1 = v0 + s.voice;
+    if (T >= s.n0 && T < s.n1) {
+      const parts = s.say.split(/(?<=[。？！])/).filter((p) => p.trim());
+      const total = parts.reduce((a, p) => a + p.length, 0);
+      let acc = v0;
+      for (const p of parts) { acc += s.voice * p.length / total; if (T < acc) return p; }
+      return T < v1 + 0.3 ? parts[parts.length - 1] : '';
+    }
+  }
+  return '';
+}
 const names = args.length
   ? args
   : fs.readdirSync(__dirname).filter((f) => /^reel\d+\.html$/.test(f)).map((f) => f.replace('.html', ''));
@@ -36,11 +50,13 @@ const names = args.length
     await page.waitForTimeout(500);
     let duration = await page.evaluate(() => window.DURATION);
     let map = (t) => t;
+    let sub = () => null;
     let audioIn = ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'];
     let out = path.join(__dirname, 'out', name + '.mp4');
     if (VOICE) {
       const tm = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', name + '.timing.json')));
       duration = tm.duration; map = (t) => toOrig(t, tm.segments);
+      sub = (T) => subtitleAt(T, tm.segments);
       audioIn = ['-i', path.join(__dirname, 'out', name + '_voice.wav')];
       out = path.join(__dirname, 'out', name + '_voice.mp4');
     }
@@ -51,7 +67,7 @@ const names = args.length
       '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const total = Math.round(duration * FPS);
     for (let i = 0; i < total; i++) {
-      await page.evaluate((t) => window.render(t), map(i / FPS));
+      await page.evaluate(([t, s]) => { window.render(t); if (s !== null) window.setSub(s); }, [map(i / FPS), sub(i / FPS)]);
       const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
       if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     }
