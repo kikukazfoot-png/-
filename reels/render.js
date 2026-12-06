@@ -57,7 +57,7 @@ const names = args.length
       const tm = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', name + '.timing.json')));
       duration = tm.duration; map = (t) => toOrig(t, tm.segments);
       sub = (T) => subtitleAt(T, tm.segments);
-      audioIn = ['-i', path.join(__dirname, 'out', name + '_voice.wav')];
+      audioIn = ['-i', path.join(__dirname, 'out', name + '_voice.wav'), '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11'];
       out = path.join(__dirname, 'out', name + '_voice.mp4');
     }
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',

@@ -38,7 +38,7 @@ body {
 .scene .card, .scene .prompt { text-align: left; }
 /* narration subtitle (past format: y 1285–1430, centered) */
 .subtitle { position: absolute; left: 110px; right: 110px; top: 1330px; height: 170px; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 44px; line-height: 1.45; color: #fff; }
-.subtitle span { background: rgba(29,39,66,.88); border-radius: 18px; padding: 14px 28px; }
+.subtitle span { background: rgba(29,39,66,.88); border-radius: 18px; padding: 14px 28px; text-wrap: balance; line-break: strict; display: inline-block; max-width: 100%; }
 .subtitle span:empty { display: none; }
 
 .kicker { display: inline-block; align-self: center; font-weight: 700; font-size: 40px; color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: 6px 26px; background: #fff; }
