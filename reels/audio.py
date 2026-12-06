@@ -94,7 +94,7 @@ def whoosh():
 
 def events(html):
     ev = []
-    for m in re.finditer(r'<section class="scene" data-in="([\d.]+)"', html):
+    for m in re.finditer(r'<section class="scene"[^>]*? data-in="([\d.]+)"', html):
         ev.append(("whoosh", float(m.group(1)) - 0.1))
     for m in re.finditer(r'data-type="([\d.]+),([\d.]+)">([^<]*)<', html):
         s, d, txt = float(m.group(1)), float(m.group(2)), m.group(3)
